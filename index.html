@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Silent Guard Test</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
+        #status { color: red; font-weight: bold; }
+        #transcript { border: 1px solid #ccc; padding: 20px; margin: 20px; min-height: 50px; }
+    </style>
+</head>
+<body>
+    <h1>Silent Guard: Ear Test</h1>
+    <p>Click the button and say: <b>"I need help"</b></p>
+    
+    <button onclick="startListening()" style="padding: 10px 20px; font-size: 18px;">Activate Ears</button>
+    
+    <div id="status">Status: Waiting...</div>
+    <div id="transcript">Your words will appear here...</div>
+
+    <script>
+        // This is the "Ear" logic
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        
+        function startListening() {
+            recognition.start();
+            document.getElementById('status').innerText = "Status: I am listening...";
+        }
+
+        // This part happens when you stop talking
+        recognition.onresult = (event) => {
+            const result = event.results[0][0].transcript;
+            document.getElementById('transcript').innerText = "I heard: " + result;
+            document.getElementById('status').innerText = "Status: Done!";
+        };
+    </script>
+</body>
+</html>
